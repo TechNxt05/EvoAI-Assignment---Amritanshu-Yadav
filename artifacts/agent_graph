@@ -1,0 +1,29 @@
+digraph AgentGraph {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fillcolor="#f7f7f7"];
+
+  router [label="Router
+(classify intent)"];
+  parse_slots [label="Parse Slots
+(extract price/zip/size_hint)"];
+  product_flow [label="Product Flow
+(product_search
+size_recommender
+eta)"];
+  order_flow [label="Order Flow
+(order_lookup
+policy_guard
+order_cancel)"];
+  other [label="Other / Guardrail
+(refuse discounts)"];
+  responder [label="Responder
+(compose final_message)"];
+
+  router -> parse_slots;
+  parse_slots -> product_flow [label="intent == product_assist", fontsize=10];
+  parse_slots -> order_flow [label="intent == order_help", fontsize=10];
+  parse_slots -> other [label="intent == other", fontsize=10];
+  product_flow -> responder;
+  order_flow -> responder;
+  other -> responder;
+}
